@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paxis - Autonomous Pentesting Agent</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="cyber-grid"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Paxis Logo">
+            <span>PAXIS</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#engine">Engine</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="/app" class="btn btn-primary">Launch Console</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="hero-glow"></div>
+        <div class="pulse-ring"></div>
+        <h1>Autonomous Dual-Brain<br><span class="highlight">Pentesting Agent</span></h1>
+        <p>Paxis is a state-of-the-art AI cyber system designed to intelligently scan, strategize, and autonomously execute vulnerability operations at machine scale.</p>
+        <div class="hero-actions">
+            <a href="/app" class="btn btn-primary">Launch Mission Control</a>
+            <a href="#architecture" class="btn btn-outline">Explore Architecture</a>
+        </div>
+        
+        <div class="hero-dashboard-img">
+            <div class="dashboard-mockup">
+                <div class="dashboard-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span class="terminal-title">paxis@mission-control ~ /bin/bash</span>
+                </div>
+                <div class="dashboard-window">
+                    <div class="code-line"><span class="prompt">root@paxis:~$</span> ./initiate_recon.sh --target network</div>
+                    <div class="code-line output glow-text">[✓] Dual-Brain Swarm Activated.</div>
+                    <div class="code-line output">[i] Strategic Planner: Mapping vector surfaces...</div>
+                    <div class="code-line output">[i] Executor Plugin: Loading Nuclei & Metasploit modules...</div>
+                    <div class="code-line output glow-text">[!] Vulnerability detected: CVE-2024-xxxx in Target Alpha</div>
+                    <div class="code-line output">[i] Generating exploitation payload sequence...</div>
+                    <div class="code-line blink">_</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="partners">
+        <div class="partner-title">INTEGRATION ECOSYSTEM</div>
+        <div class="partner-logos">
+            <span><i class="fas fa-brain"></i> Ollama LLM</span>
+            <span><i class="fas fa-spider"></i> Nuclei</span>
+            <span><i class="fas fa-skull"></i> Metasploit</span>
+            <span><i class="fab fa-python"></i> Python</span>
+            <span><i class="fas fa-server"></i> MCP Plugins</span>
+        </div>
+    </section>
+
+    <section id="architecture" class="features-overview">
+        <div class="badge">Architecture</div>
+        <h2>The Dual-Brain Swarm</h2>
+        <p>Paxis utilizes a revolutionary Dual-Brain architecture. The Strategic Planner handles advanced reasoning and attack vector mapping, while the Tactical Executor interfaces directly with the command line to deploy payloads.</p>
+        
+        <div class="features-grid-small">
+            <div class="f-card">
+                <div class="icon">🧠</div>
+                <h3>Strategic Planner</h3>
+                <p class="card-desc">Advanced reasoning models analyze architectures and formulate pentest strategies.</p>
+            </div>
+            <div class="f-card">
+                <div class="icon">⚡</div>
+                <h3>Tactical Executor</h3>
+                <p class="card-desc">Translates strategy into machine-level commands and deploys exploits.</p>
+            </div>
+            <div class="f-card">
+                <div class="icon">🛡️</div>
+                <h3>State Memory</h3>
+                <p class="card-desc">Dynamically stores vulnerability targets and context throughout the engagement.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="detailed-features">
+        <div class="badge">Capabilities</div>
+        <h2>Automated Cyber Lethality</h2>
+        <p>Our platform handles everything from initial reconnaissance to automated payload delivery effortlessly.</p>
+        <br>
+        <div class="grid-display">
+            <div class="display-card glow-card">
+                <h3>Autonomous Reconnaissance</h3>
+                <p>Silently maps organizational attack surfaces and identifies unprotected endpoints.</p>
+            </div>
+            <div class="display-card">
+                <h3>WAF Evasion & Fuzzing</h3>
+                <p>Generates complex, obfuscated payloads on the fly to bypass active firewalls.</p>
+            </div>
+            <div class="display-card">
+                <h3>Native Exploit Pipelines</h3>
+                <p>Seamlessly synchronizes with Nuclei and Metasploit RPC for verified exploitations.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="engine" class="engine-section">
+         <div class="badge">The Engine</div>
+         <h2>Uncompromising Performance</h2>
+         <p>No pricing tiers, no limitations. Paxis is a raw, unthrottled pentesting engine built specifically to accelerate your security research and red-teaming operations.</p>
+         <div class="terminal-stats">
+             <div class="stat">
+                 <div class="num">12K+</div>
+                 <div class="label">Vulnerability Templates</div>
+             </div>
+             <div class="stat">
+                 <div class="num">0ms</div>
+                 <div class="label">Context Delay</div>
+             </div>
+             <div class="stat">
+                 <div class="num">100%</div>
+                 <div class="label">Local Execution</div>
+             </div>
+         </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="f-col">
+                <div class="logo-footer">PAXIS</div>
+                <p style="margin-top:10px; font-size: 0.85rem;">Autonomous Machine-Speed Pentesting.</p>
+            </div>
+            <div class="f-col">
+                <h4>System</h4>
+                <a href="#home">Terminal</a>
+                <a href="#architecture">Architecture</a>
+            </div>
+            <div class="f-col">
+                <h4>Integrations</h4>
+                <a href="#">Metasploit RPC</a>
+                <a href="#">Ollama Models</a>
+            </div>
+            <div class="f-col">
+                <h4>Contact</h4>
+                <a href="#">GitHub</a>
+                <a href="#">Documentation</a>
+            </div>
+        </div>
+        <div class="huge-text">PAXIS</div>
+    </footer>
+</body>
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+</html>

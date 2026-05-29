@@ -1,0 +1,26 @@
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Virtual Environments
+venv/
+env/
+.env
+
+# Database
+*.db
+*.sqlite3
+chat_database.db
+
+# Project Specific
+uploads/
+config.json
+
+# Local Configuration
+instance/
+.webassets-cache

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paxis — Autonomous Security Intelligence</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+  <div id="page-context" data-page-mode="{{ page_mode }}"
+    data-active-project-id="{{ active_project_id | default('null') }}"
+    data-active-project-title="{{ active_project_title | default('null') }}">
+  </div>
+
+  <!-- AUTH PORTAL -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content auth-modal">
+      <div class="modal-header">
+        <h4><i class="fa fa-terminal"></i> Paxis Terminal</h4>
+      </div>
+      <p class="subtext">Secure Session Authentication Required.</p>
+      <div class="form-group">
+        <input type="text" id="username-input" placeholder="Operator ID">
+      </div>
+      <button id="login-btn" class="modal-btn-primary">Authenticate</button>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar">
+      <div id="header" class="sidebar-header">
+        <div class="brand">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="header-logo">
+          <h1 id="header-title" class="header-title">PAXIS</h1>
+        </div>
+        <button id="toggle-sidebar" class="icon-button" title="Collapse Sidebar"><i class="fa fa-chevron-left"></i></button>
+      </div>
+      
+      <div class="sidebar-content">
+        <div class="sidebar-section">
+          <h3 class="list-title-header">Intelligence Modules</h3>
+          <button class="nav-btn" data-cmd="/recon "><i class="fa fa-radar"></i> Local Recon</button>
+          <button class="nav-btn" data-cmd="/exploit "><i class="fa fa-bolt"></i> Exploit Lab</button>
+          <button class="nav-btn" data-cmd="/nuclei "><i class="fa fa-shield-halved"></i> Vulnerability Scan</button>
+        </div>
+
+        <div class="sidebar-section list-section">
+          <h3 id="list-title" class="list-title-header">Channels</h3>
+          <nav id="chat-list" class="scrollable-list"></nav>
+        </div>
+
+        <div class="sidebar-section push-bottom">
+
+          <div class="sidebar-bottom-actions">
+            <button id="dev-options-btn" class="sys-btn"><i class="fa fa-sliders"></i> Configuration</button>
+            <button id="settings-btn" class="sys-btn"><i class="fa fa-user-gear"></i> System Profile</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <button id="float-toggle" class="float-btn" style="display: none;"><i class="fa fa-bars"></i></button>
+
+    <!-- CENTER MAIN CHAT -->
+    <main id="main">
+      <header class="main-header">
+        <div class="header-left">
+          <div id="agent-status-bar" class="status-idle">
+            <span class="status-dot"></span>
+            <span class="status-text">READY</span>
+          </div>
+        </div>
+        <div class="header-center model-selection-header">
+          <div class="model-dropdown">
+            <i class="fa fa-brain" title="Strategic Planner"></i>
+            <select id="planner-model-select" class="header-select"></select>
+            <i class="fa fa-chevron-down dropdown-arrow"></i>
+          </div>
+          <div class="model-dropdown">
+            <i class="fa fa-bolt" title="Tactical Executor"></i>
+            <select id="executor-model-select" class="header-select"></select>
+            <i class="fa fa-chevron-down dropdown-arrow"></i>
+          </div>
+        </div>
+        <div class="header-actions">
+           <span class="user-badge" id="user-info" style="display: none;"></span>
+           <button id="new-chat-btn" class="primary-btn"><i class="fa fa-plus"></i> New Terminal</button>
+           <button id="toggle-right-panel" class="icon-button" title="Toggle Tools Panel"><i class="fa fa-columns"></i></button>
+        </div>
+      </header>
+
+      <section id="messages"></section>
+
+      <footer id="input-area">
+        <div class="command-shortcuts">
+          <button class="shortcut-btn" data-cmd="/recon ">/recon</button>
+          <button class="shortcut-btn" data-cmd="/network ">/network</button>
+          <button class="shortcut-btn" data-cmd="/assets ">/assets</button>
+          <button class="shortcut-btn" data-cmd="/endpoints ">/endpoints</button>
+          <button class="shortcut-btn" data-cmd="/payloads ">/payloads</button>
+          <button class="shortcut-btn" data-cmd="/summarize ">/summarize</button>
+        </div>
+        
+        <div class="input-wrapper">
+          <div id="attached-file-display"></div>
+          <div class="input-container">
+            <button id="attach-btn" class="icon-button input-action" title="Attach Context">
+              <i class="fa fa-paperclip"></i>
+            </button>
+            <input type="file" id="file-input" style="display: none;">
+            
+            <textarea id="chat-input" placeholder="Initiate operation or deploy command..." rows="1"></textarea>
+            
+            <div class="input-actions-right">
+              <button id="stop-btn" class="icon-button stop-action" title="Abort Sequence" style="display: none;">
+                <i class="fa fa-stop"></i>
+              </button>
+              <button id="send-btn" class="icon-button send-action" title="Execute Strategy">
+                <i class="fa fa-arrow-up"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- RIGHT TOOLS PANEL -->
+    <aside id="right-panel">
+      <div class="right-panel-header">
+        <h3>Fast Actions</h3>
+        <button id="float-right-toggle" class="icon-button" style="display: none;"><i class="fa fa-chevron-left"></i></button>
+      </div>
+      <div class="action-grid">
+        <h4 class="section-title" style="margin-top: 0">Recon & Discovery</h4>
+        <button class="action-btn" data-cmd="/subfinder "><i class="fa fa-globe"></i> Subfinder / Amass</button>
+        <button class="action-btn" data-cmd="/httpx "><i class="fa fa-heartbeat"></i> Alive Hosts (httpx)</button>
+        <button class="action-btn" data-cmd="/nmap "><i class="fa fa-network-wired"></i> Port Scan (nmap/naabu)</button>
+        
+        <h4 class="section-title">Crawling & Fuzzing</h4>
+        <button class="action-btn" data-cmd="/waybackurls "><i class="fa fa-spider"></i> Wayback / Katana</button>
+        <button class="action-btn" data-cmd="/ffuf "><i class="fa fa-folder-tree"></i> Dir Fuzzing (ffuf)</button>
+        <button class="action-btn" data-cmd="/arjun "><i class="fa fa-magnifying-glass"></i> Params (arjun)</button>
+
+        <h4 class="section-title">Vulnerability Scanning</h4>
+        <button class="action-btn" data-cmd="/nuclei "><i class="fa fa-radiation"></i> Nuclei Engine</button>
+        <button class="action-btn" data-cmd="/dalfox "><i class="fa fa-bug"></i> XSS (dalfox)</button>
+        <button class="action-btn" data-cmd="/sqlmap "><i class="fa fa-database"></i> SQLi (sqlmap)</button>
+        <button class="action-btn" data-cmd="/subjack "><i class="fa fa-ghost"></i> Sub Takeover</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="processing-overlay">
+    <div class="loader-container">
+       <i class="fa fa-circle-notch fa-spin"></i> <span>Processing Matrix...</span>
+    </div>
+  </div>
+
+  <!-- CORE SYSTEM MODALS -->
+  <div id="developer-options-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4><i class="fa fa-sliders"></i> Configuration</h4>
+        <button id="close-dev-options-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <form id="dev-options-form">
+        <h3 class="section-title">External Integration</h3>
+        <div class="form-group">
+          <label>API Endpoint</label>
+          <input type="text" id="kali-server-url" placeholder="http://local:8080">
+        </div>
+        <div class="form-group">
+          <label>Encryption Key</label>
+          <input type="password" id="kali-api-key" placeholder="••••••••••••••••">
+        </div>
+        <div class="form-group row">
+          <label>Active Integration</label>
+          <label class="switch">
+            <input type="checkbox" id="enable-kali-integration">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <h3 class="section-title">MCP Client Integration</h3>
+        <div class="form-group">
+          <label>MCP Server URL (SSI)</label>
+          <input type="text" id="mcp-server-url" placeholder="http://localhost:5000">
+        </div>
+        <div class="form-group">
+          <label>MCP API Key</label>
+          <input type="password" id="mcp-api-key" placeholder="••••••••••••••••">
+        </div>
+        <div class="form-group row">
+          <label>Active Integration</label>
+          <label class="switch">
+            <input type="checkbox" id="enable-mcp-integration">
+            <span class="slider"></span>
+          </label>
+        </div>
+        
+        <h3 class="section-title danger-text">Autonomous Engine</h3>
+        <div class="form-group row border-warning">
+          <label>Self-Execution Protocol</label>
+          <label class="switch">
+            <input type="checkbox" id="enable-autonomous-mode">
+            <span class="slider danger"></span>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="save-dev-options-btn" class="modal-btn-primary">Sync System</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="terminal-modal" class="modal">
+    <div class="modal-content terminal-style">
+      <div class="modal-header">
+        <h4><i class="fa fa-terminal"></i> EXECUTION LOG</h4>
+        <button id="close-terminal-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <pre id="terminal-output"></pre>
+      <div class="terminal-actions">
+        <span id="processing-dots" class="processing-animation" style="display: none;">PROCESSING...</span>
+        <button id="rerun-btn" class="tertiary-btn"><i class="fas fa-redo"></i> Reboot</button>
+        <button id="copy-output-btn" class="tertiary-btn"><i class="fas fa-copy"></i> Copy</button>
+        <button id="save-output-btn" class="tertiary-btn"><i class="fas fa-save"></i> Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4><i class="fa fa-shield-halved"></i> System Profile</h4>
+        <button id="close-settings-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="profile-summary">
+        <div class="avatar-large"><i class="fa fa-user-secret"></i></div>
+        <h3>PAXIS OS</h3>
+        <div class="user-details">
+          Operator ID: <span id="settings-username" class="accent-text">root</span>
+        </div>
+      </div>
+      <button id="logout-btn" class="modal-btn-danger full-width"><i class="fa fa-power-off"></i> DEINITIALIZE SESSION</button>
+    </div>
+  </div>
+
+  <!-- Session Control Modals -->
+  <div id="rename-modal" class="modal">
+    <div class="modal-content small-modal">
+      <div class="modal-header">
+        <h4>Rename Session</h4>
+        <button id="close-rename-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="form-group">
+        <input type="text" id="rename-input" placeholder="New Mission Name">
+      </div>
+      <div class="modal-actions">
+        <!-- added hidden close options expected by older script references -->
+        <button id="cancel-rename-btn" style="display:none;"></button>
+        <button id="confirm-rename-btn" class="modal-btn-primary">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="delete-modal" class="modal">
+    <div class="modal-content small-modal">
+      <div class="modal-header">
+        <h4>Delete Session</h4>
+        <button id="close-delete-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <p class="warning-text">Confirm deletion of this intelligence record.</p>
+      <p id="delete-chat-title" class="code-box"></p>
+      <div class="modal-actions">
+        <!-- added hidden close options expected by older script references -->
+        <button id="cancel-delete-btn" style="display:none;"></button>
+        <button id="confirm-delete-btn" class="modal-btn-danger">Purge</button>
+      </div>
+    </div>
+  </div>
+  
+  <div id="new-project-modal" class="modal">
+    <div class="modal-content small-modal">
+      <div class="modal-header">
+        <h4>New Project</h4>
+        <button id="close-new-project-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="form-group">
+        <input type="text" id="new-project-name-input" placeholder="Project Name">
+      </div>
+      <div class="modal-actions">
+        <!-- added hidden close options expected by older script references -->
+        <button id="cancel-new-project-btn" style="display:none;"></button>
+        <button id="confirm-new-project-btn" class="modal-btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rename-project-modal" class="modal">
+    <div class="modal-content small-modal">
+      <div class="modal-header">
+        <h4>Rename Project</h4>
+        <button id="close-rename-project-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="form-group">
+        <input type="text" id="rename-project-input" placeholder="Project Name">
+      </div>
+      <div class="modal-actions">
+        <!-- added hidden close options expected by older script references -->
+        <button id="cancel-rename-project-btn" style="display:none;"></button>
+        <button id="confirm-rename-project-btn" class="modal-btn-primary">Update</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="delete-project-modal" class="modal">
+    <div class="modal-content small-modal">
+      <div class="modal-header">
+        <h4>Delete Project</h4>
+        <button id="close-delete-project-btn" class="close-btn"><i class="fa fa-times"></i></button>
+      </div>
+      <p class="warning-text">Confirm deletion of project. All nested sessions will be lost.</p>
+      <p id="delete-project-title" class="code-box"></p>
+      <div class="modal-actions">
+        <!-- added hidden close options expected by older script references -->
+        <button id="cancel-delete-project-btn" style="display:none;"></button>
+        <button id="confirm-delete-project-btn" class="modal-btn-danger">Purge</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

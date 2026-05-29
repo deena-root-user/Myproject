@@ -1,0 +1,8 @@
+Flask==3.0.3
+MarkupSafe==2.1.5
+requests==2.32.3
+waitress==3.0.0
+Werkzeug==3.0.4
+faiss-cpu==1.8.0
+numpy==1.26.4
+networkx==3.2.1
